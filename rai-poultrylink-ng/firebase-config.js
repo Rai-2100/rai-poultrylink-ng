@@ -1,23 +1,19 @@
-// ============================================
-// FIREBASE CONFIG — put YOUR project keys here
-// ============================================
-// 1. Go to https://console.firebase.google.com
-// 2. Create a project (free tier is fine)
-// 3. Click the "</>" (web app) icon to register a web app
-// 4. Copy the config object Firebase gives you and paste the values below
-// 5. In the Firebase console, enable "Firestore Database" (start in test mode
-//    to begin, then tighten security rules later — see README)
-//
-// Full step-by-step instructions are in README.md
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
+// Firebase credentials copied from your console
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAUPO0IANj9Mt2Lc9c02wl7okIe3_GKfAM",
+  authDomain: "rai-poultrylink-ng.firebaseapp.com",
+  projectId: "rai-poultrylink-ng",
+  storageBucket: "rai-poultrylink-ng.firebasestorage.app",
+  messagingSenderId: "823372317325",
+  appId: "1:823372317325:web:33d592f76828c0fbf718c4",
+  measurementId: "G-LQ282P7LKG"
 };
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.firestore();
+// 1. Initialize Firebase App
+const app = initializeApp(firebaseConfig);
+
+// 2. Initialize Firestore Database and Export
+export const db = getFirestore(app);
