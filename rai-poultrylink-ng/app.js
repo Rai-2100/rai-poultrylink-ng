@@ -13,7 +13,7 @@ function renderListings(listings) {
 
   grid.innerHTML = listings.map(item => {
     const cat = categoryMeta(item.category);
-    const msg = `Hi, I saw your "${item.title}" listing on NaijaPoultry Market. Is it still available?`;
+    const msg = `Hi, I saw your "${item.title}" listing on Rai PoultryLink Ng. Is it still available?`;
     const wa = whatsappLink(item.phone || "", msg);
     return `
       <article class="tag-card">

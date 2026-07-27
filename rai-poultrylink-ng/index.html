@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rai PoultryLink NG: — Buy & Sell Chicken, Eggs & Feed in Nigeria</title>
+<title>Rai PoultryLink NG — Buy & Sell Chicken, Eggs & Feed in Nigeria</title>
 <meta name="description" content="Connect directly with poultry sellers and buyers across Nigeria — live birds, dressed chicken, eggs, day-old chicks and feed." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -12,9 +12,12 @@
 <body>
 
 <header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="logo.svg" alt="Rai PoultryLink NG" class="logo-img"/> Rai PoultryLink NG</a>
     <nav class="nav-links">
-      <a href="index.html" class="brand"><span class="badge">🐔</span> Rai PoultryLink NG</a>
       <span class="hide-mobile"><a href="sell.html">Sell</a></span>
+      <span class="hide-mobile"><a href="payment.html" style="font-size: 0.9rem;">💳 Pay</a></span>
+      <span class="hide-mobile"><a href="premium.html" style="font-size: 0.9rem;">⭐ Premium</a></span>
       <a class="btn btn-primary" href="sell.html">+ Post a Listing</a>
     </nav>
   </div>
@@ -56,15 +59,63 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p><strong>NaijaPoultry Market</strong> — connecting poultry sellers and buyers across Nigeria.</p>
+    <p><strong>Rai PoultryLink Ng</strong> — connecting poultry sellers and buyers across Nigeria.</p>
+    
+    <div class="footer-payment" style="margin: 16px 0; padding: 12px; background: rgba(232,163,61,0.1); border-radius: 8px;">
+      <p style="margin: 0 0 8px; font-weight: 600;">💳 OPay Payment Account</p>
+      <p style="margin: 0; font-size: 0.9rem;"><strong>Account:</strong> 9031578441 | <strong>Name:</strong> Rai PoultryLink NG</p>
+    </div>
+    
+    <div class="footer-contact">
+      <p>
+        <a href="https://wa.me/2349031578441" target="_blank" rel="noopener">📱 WhatsApp: +234 903 157 8441</a>
+        <span> | </span>
+        <a href="tel:+2349031578441">📞 Call: +234 903 157 8441</a>
+      </p>
+      <p>
+        <a href="https://wa.me/2348039883584" target="_blank" rel="noopener">📱 WhatsApp: +234 803 988 3584</a>
+        <span> | </span>
+        <a href="tel:+2348039883584">📞 Call: +234 803 988 3584</a>
+      </p>
+    </div>
   </div>
 </footer>
+
+<!-- Registration Modal -->
+<div id="registrationModal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+    <h2>Welcome to Rai PoultryLink Ng! 🐔</h2>
+    <p>Quick registration to get started (takes 30 seconds)</p>
+    
+    <form id="registrationForm" class="reg-form">
+      <div class="form-row">
+        <label for="visitorName">Your Full Name *</label>
+        <input type="text" id="visitorName" placeholder="e.g. John Adeyemi" required />
+      </div>
+
+      <div class="form-row">
+        <label for="visitorPhone">WhatsApp / Phone Number *</label>
+        <input type="tel" id="visitorPhone" placeholder="e.g. 08012345678" required />
+      </div>
+
+      <div class="form-row">
+        <label for="visitorEmail">Email Address *</label>
+        <input type="email" id="visitorEmail" placeholder="e.g. john@example.com" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">Register & Continue</button>
+      <div class="form-status" id="regStatus"></div>
+    </form>
+  </div>
+</div>
 
 <!-- Firebase SDK (compat, no build tools needed) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/data.js"></script>
+<script src="js/register.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

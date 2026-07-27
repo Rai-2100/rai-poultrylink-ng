@@ -1,4 +1,4 @@
-# NaijaPoultry Market 🐔
+# Rai PoultryLink Ng 🐔
 
 A simple, free website that connects poultry **sellers** and **buyers** across Nigeria — live birds, dressed chicken, eggs, day-old chicks, and feed. Sellers post a listing; buyers browse, filter by category/state, and message the seller directly on WhatsApp or by phone call.
 

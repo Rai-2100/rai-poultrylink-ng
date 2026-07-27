@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Premium Listings — Rai PoultryLink Ng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  .pricing-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  .pricing-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .pricing-header h1 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    color: var(--green-950);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .price-card {
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .price-card:hover {
+    border-color: var(--marigold-500);
+    box-shadow: var(--shadow-tag);
+  }
+
+  .price-card.featured {
+    border-color: var(--marigold-500);
+    background: linear-gradient(135deg, rgba(232,163,61,0.05), rgba(232,163,61,0.02));
+    transform: scale(1.05);
+  }
+
+  .price-card.featured::before {
+    content: "🌟 BEST VALUE";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--marigold-500);
+    color: var(--green-950);
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .plan-name {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--green-950);
+  }
+
+  .plan-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--marigold-600);
+    font-family: var(--font-mono);
+    margin: 8px 0;
+  }
+
+  .plan-period {
+    color: var(--feather-700);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .plan-features {
+    text-align: left;
+    margin: 24px 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .plan-features li {
+    margin: 12px 0;
+    color: var(--ink);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .plan-features li::before {
+    content: "✓";
+    color: var(--marigold-500);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .upgrade-btn {
+    width: 100%;
+    padding: 14px 24px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+    font-size: 1rem;
+  }
+
+  .upgrade-btn.primary {
+    background: var(--marigold-500);
+    color: var(--green-950);
+  }
+
+  .upgrade-btn.primary:hover {
+    background: var(--marigold-600);
+  }
+
+  .upgrade-btn.secondary {
+    background: transparent;
+    border: 2px solid var(--line);
+    color: var(--ink);
+  }
+
+  .upgrade-btn.secondary:hover {
+    border-color: var(--marigold-500);
+    color: var(--marigold-500);
+  }
+
+  .faq-section {
+    background: var(--sand-50);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-top: 48px;
+  }
+
+  .faq-item {
+    margin-bottom: 24px;
+  }
+
+  .faq-item h3 {
+    margin: 0 0 8px;
+    color: var(--green-950);
+  }
+
+  .faq-item p {
+    margin: 0;
+    color: var(--feather-700);
+    font-size: 0.95rem;
+  }
+
+  .benefits-section {
+    background: linear-gradient(135deg, rgba(42,69,52,0.08), rgba(232,163,61,0.08));
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 48px;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .benefit-item {
+    text-align: center;
+  }
+
+  .benefit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+
+  .benefit-item h3 {
+    margin: 0 0 8px;
+    color: var(--green-950);
+  }
+
+  .benefit-item p {
+    margin: 0;
+    color: var(--feather-700);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand"><img src="logo.svg" alt="Rai PoultryLink Ng" class="logo-img"/> Rai PoultryLink Ng</a>
+    <nav class="nav-links">
+      <a href="index.html">Browse</a>
+      <span class="hide-mobile"><a href="sell.html">Sell</a></span>
+      <span class="hide-mobile"><a href="payment.html">💳 Pay</a></span>
+      <a class="btn btn-primary" href="sell.html">+ Post a Listing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pricing-container">
+  <a href="index.html" style="color: var(--marigold-500); text-decoration: none; margin-bottom: 20px; display: inline-block;">← Back to Browse</a>
+
+  <div class="pricing-header">
+    <h1>⭐ Boost Your Sales with Premium Listings</h1>
+    <p style="color: var(--feather-700); font-size: 1.1rem; margin: 12px 0;">Get more visibility, attract more buyers, increase your sales</p>
+  </div>
+
+  <!-- Benefits Section -->
+  <div class="benefits-section">
+    <h2 style="margin: 0 0 24px; color: var(--green-950); font-family: var(--font-display);">Why Go Premium?</h2>
+    <div class="benefits-grid">
+      <div class="benefit-item">
+        <div class="benefit-icon">📍</div>
+        <h3>Top Placement</h3>
+        <p>Your listing appears first in search results</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">⭐</div>
+        <h3>Featured Badge</h3>
+        <p>Stand out with a prominent "Featured" badge</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">📊</div>
+        <h3>10x Visibility</h3>
+        <p>Reach more buyers across Nigeria</p>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-icon">💰</div>
+        <h3>Boost Sales</h3>
+        <p>More visibility = More inquiries & sales</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pricing Plans -->
+  <div class="pricing-grid">
+    <!-- Basic Free -->
+    <div class="price-card">
+      <h2 class="plan-name">Basic</h2>
+      <div class="plan-price">Free</div>
+      <p class="plan-period">Forever</p>
+      
+      <ul class="plan-features">
+        <li>1 Active Listing</li>
+        <li>Standard Placement</li>
+        <li>WhatsApp Contact</li>
+        <li>Phone Contact</li>
+        <li>Basic Search Results</li>
+      </ul>
+
+      <button class="upgrade-btn secondary" onclick="window.location.href='sell.html'">Get Started</button>
+    </div>
+
+    <!-- Premium (Recommended) -->
+    <div class="price-card featured">
+      <h2 class="plan-name">Premium</h2>
+      <div class="plan-price">₦1,000</div>
+      <p class="plan-period">30 Days</p>
+      
+      <ul class="plan-features">
+        <li>All Basic Features</li>
+        <li>⭐ Top Placement</li>
+        <li>Featured Badge</li>
+        <li>10x More Visibility</li>
+        <li>Priority in Search</li>
+        <li>30-Day Duration</li>
+      </ul>
+
+      <button class="upgrade-btn primary" onclick="buyPremium('premium')">Upgrade Now - ₦1,000</button>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card">
+      <h2 class="plan-name">Pro</h2>
+      <div class="plan-price">₦2,500</div>
+      <p class="plan-period">90 Days</p>
+      
+      <ul class="plan-features">
+        <li>All Premium Features</li>
+        <li>90-Day Duration</li>
+        <li>Renew at Discount</li>
+        <li>Priority Support</li>
+        <li>Multiple Listings</li>
+        <li>33% Savings</li>
+      </ul>
+
+      <button class="upgrade-btn primary" onclick="buyPremium('pro')">Upgrade Now - ₦2,500</button>
+    </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <div class="faq-section">
+    <h2 style="margin: 0 0 24px; color: var(--green-950); font-family: var(--font-display);">❓ Frequently Asked Questions</h2>
+    
+    <div class="faq-item">
+      <h3>How long does a Premium listing last?</h3>
+      <p>Premium listings are active for 30 days (or 90 days for Pro plan). After expiration, your listing remains active but returns to standard placement.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I renew my Premium listing?</h3>
+      <p>Yes! You can renew at any time. Pro plan members get a 10% discount on renewals.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Will I see immediate results?</h3>
+      <p>Most sellers report increased inquiries within 24 hours of going Premium. Top placement means 10x more visibility to potential buyers.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I cancel anytime?</h3>
+      <p>Yes, your Premium subscription is non-refundable but your listing remains active. You can upgrade or downgrade anytime.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I pay for Premium?</h3>
+      <p>Simple OPay payment (₦1,000 or ₦2,500). Send payment and your listing is instantly Premium. No delay, no hassle.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do I need to change my listing?</h3>
+      <p>No! Your listing remains the same. Premium simply moves it to the top and adds a badge so more buyers see it.</p>
+    </div>
+  </div>
+
+  <!-- CTA Section -->
+  <div style="background: var(--green-950); color: var(--sand-50); border-radius: var(--radius); padding: 40px; text-align: center; margin-top: 48px;">
+    <h2 style="margin: 0 0 12px; font-family: var(--font-display); font-size: 2rem;">Ready to Boost Your Sales?</h2>
+    <p style="margin: 0 0 24px; font-size: 1.05rem;">Start with ₦1,000 Premium for 30 days. See the difference in buyer inquiries.</p>
+    <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="buyPremium('premium')" style="padding: 14px 32px; font-size: 1.05rem;">⭐ Go Premium (₦1,000)</button>
+      <a href="index.html" class="btn btn-ghost" style="padding: 14px 32px; font-size: 1.05rem;">Browse Free Listings</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Rai PoultryLink Ng</strong> — connecting poultry sellers and buyers across Nigeria.</p>
+    
+    <div class="footer-payment" style="margin: 16px 0; padding: 12px; background: rgba(232,163,61,0.1); border-radius: 8px;">
+      <p style="margin: 0 0 8px; font-weight: 600;">💳 OPay Payment Account</p>
+      <p style="margin: 0; font-size: 0.9rem;"><strong>Account:</strong> 9031578441 | <strong>Name:</strong> Rai PoultryLink NG</p>
+    </div>
+    
+    <div class="footer-contact">
+      <p>
+        <a href="https://wa.me/2349031578441" target="_blank" rel="noopener">📱 WhatsApp: +234 903 157 8441</a>
+        <span> | </span>
+        <a href="tel:+2349031578441">📞 Call: +234 903 157 8441</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function buyPremium(plan) {
+  let amount, duration;
+  
+  if (plan === 'premium') {
+    amount = '1000';
+    duration = '30 days';
+  } else if (plan === 'pro') {
+    amount = '2500';
+    duration = '90 days';
+  }
+
+  const message = `Hi! I want to upgrade my listing to Premium (${duration}) for ₦${amount}. Please guide me on payment.`;
+  const waLink = `https://wa.me/2349031578441?text=${encodeURIComponent(message)}`;
+  
+  window.open(waLink, '_blank');
+}
+</script>
+
+</body>
+</html>

@@ -53,3 +53,36 @@ function whatsappLink(phone, message) {
   const intl = digits.startsWith("0") ? "234" + digits.slice(1) : digits;
   return `https://wa.me/${intl}?text=${encodeURIComponent(message)}`;
 }
+
+// Payment Information
+const PAYMENT_INFO = {
+  provider: "OPay",
+  accountNumber: "9031578441",
+  accountName: "Rai PoultryLink NG",
+  icon: "💳"
+};
+
+function copyPayment(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    alert("✅ Account number copied!\n\n9031578441\n\nRai PoultryLink NG");
+  }).catch(() => {
+    alert("Account number: 9031578441\nName: Rai PoultryLink NG");
+  });
+}
+
+function getPaymentInstructions() {
+  return `
+💳 Payment via OPay
+━━━━━━━━━━━━━━━━━
+Account: 9031578441
+Name: Rai PoultryLink NG
+
+Steps:
+1. Agree price with seller on WhatsApp
+2. Transfer funds to OPay account
+3. Send proof/receipt to seller
+4. Seller confirms & delivers
+
+Questions? WhatsApp: +234 903 157 8441
+  `.trim();
+}

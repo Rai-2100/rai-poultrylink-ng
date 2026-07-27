@@ -1,0 +1,60 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#f2e9d8" stroke="#1f3327" stroke-width="2"/>
+  
+  <!-- Chicken body -->
+  <ellipse cx="100" cy="110" rx="35" ry="42" fill="#cf8b28"/>
+  
+  <!-- Chicken head -->
+  <circle cx="100" cy="55" r="22" fill="#cf8b28"/>
+  
+  <!-- Chicken crest -->
+  <path d="M 100 33 Q 95 20 100 10 Q 105 20 100 33" fill="#c1440e" stroke="#c1440e" stroke-width="1.5"/>
+  
+  <!-- Eye -->
+  <circle cx="106" cy="52" r="4" fill="#1f3327"/>
+  <circle cx="107" cy="51" r="1.5" fill="#f2e9d8"/>
+  
+  <!-- Beak -->
+  <polygon points="115,55 128,53 115,58" fill="#e8a33d"/>
+  
+  <!-- Wattle -->
+  <ellipse cx="100" cy="72" rx="6" ry="8" fill="#c1440e"/>
+  
+  <!-- Wing detail -->
+  <path d="M 75 105 Q 70 110 72 125" stroke="#1f3327" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Tail feathers -->
+  <path d="M 128 105 Q 145 95 148 75" stroke="#c1440e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M 128 110 Q 148 110 155 95" stroke="#e8a33d" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 128 115 Q 150 125 155 145" stroke="#c1440e" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Legs -->
+  <line x1="92" y1="150" x2="92" y2="170" stroke="#1f3327" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="108" y1="150" x2="108" y2="170" stroke="#1f3327" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <!-- Feet -->
+  <g stroke="#1f3327" stroke-width="2" fill="none" stroke-linecap="round">
+    <line x1="88" y1="170" x2="83" y2="175"/>
+    <line x1="92" y1="170" x2="92" y2="176"/>
+    <line x1="96" y1="170" x2="101" y2="175"/>
+    
+    <line x1="104" y1="170" x2="99" y2="175"/>
+    <line x1="108" y1="170" x2="108" y2="176"/>
+    <line x1="112" y1="170" x2="117" y2="175"/>
+  </g>
+  
+  <!-- Connection/Link element (3 connected dots) -->
+  <g fill="#16241b" opacity="0.8">
+    <circle cx="50" cy="100" r="5"/>
+    <circle cx="100" cy="100" r="5"/>
+    <circle cx="150" cy="100" r="5"/>
+  </g>
+  
+  <!-- Connection lines -->
+  <line x1="55" y1="100" x2="95" y2="100" stroke="#16241b" stroke-width="1.5" opacity="0.6"/>
+  <line x1="105" y1="100" x2="145" y2="100" stroke="#16241b" stroke-width="1.5" opacity="0.6"/>
+  
+  <!-- Outer ring accent -->
+  <circle cx="100" cy="100" r="98" fill="none" stroke="#e8a33d" stroke-width="1.5" opacity="0.5" stroke-dasharray="5,5"/>
+</svg>
