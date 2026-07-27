@@ -70,11 +70,12 @@ This lets buyers browse freely and sellers post freely, but prevents anyone from
 
 ## Step 4: Publish it live for free with GitHub Pages
 
-1. In your repository, go to **Settings → Pages** (left sidebar).
-2. Under **Build and deployment → Branch**, choose `main` and folder `/ (root)`, then click **Save**.
-3. Wait 1–2 minutes, then refresh — GitHub will show you a live URL like:
+1. In your repository, go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **GitHub Actions** as the source.
+3. The repository now includes an automatic workflow that publishes the site whenever you push to `main`.
+4. Wait 1–2 minutes, then refresh — GitHub will show you a live URL like:
    `https://your-username.github.io/naijapoultry-market/`
-4. That's your live website! Share this link with sellers and buyers.
+5. That's your live website! Share this link with sellers and buyers.
 
 ---
 
